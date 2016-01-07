@@ -17,3 +17,9 @@ Roadmap 路线图
   - can behind [nginx](http://nginx.org/)
 * keep-alive to sustain TCP(NAT) state
   - for oracle, client, console(realtime data)
+* configuration
+  - use oracle's configuration data
+  - only config http/https ports
+* support multiple db instances
+  - all oracle connection from one db instance one cfg_id will incorporate into one pool
+  - statistics should bring into pool, not global data
