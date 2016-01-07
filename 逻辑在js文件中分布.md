@@ -5,6 +5,7 @@
 * handshake.js
   - 监听普通 http 请求和 upgrade:websocket 请求
   - 分别路由到 serveConsole/Client/Oracle 中
+  - 获取 http basic authentication 用户名密码、和来源IP地址。
   - 实现上述 serveXxx 中的用户鉴权，包括 role/uid/passwd/cip，防止非法连接
 * dispatcher.js  -> dispatch.js
   - 实现纯 dispatcher 功能
