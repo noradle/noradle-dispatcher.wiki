@@ -18,8 +18,13 @@ noradle 内部网络协议 web 化，和由此带来的设计优化，包括：
   - 允许用于 oracle/client/console 连接 dispatcher 的身份确认，而且是相互的身份确认，利用标准的公钥和证书体系
   - 确认安全不考虑采用 http digest 挑战码（完全避免密码明码传输），因此需要双方交互过程，控制复杂
  
-client/oracle/console 连接 dispatcher 的认证方式统一，简化，可定制化
+认证设计
 ------------------
+
+client/oracle/console 连接 dispatcher 的认证方式统一，简化，可定制化
+
+* 自定义接口规范 check(role,name,pass,cip,secure)，根据访问dispatcher的角色(client/console/oracle)，用户名密码，客户端IP，是否通过加密通道链接5个参数才确定是否允许握手通过，可以支持各种灵活的策略，系统默认采用的内置策略是位于同一局域网下可以访问dispatcher。
+* 确定启动新项目 noradle-auth，来支持标准化的基于静态配置文件的认证和配置获取功能，采用 javascript schema 定义
 
 https 支持
 -------------------
@@ -55,5 +60,4 @@ https 支持
 * 确定了认证功能自定义接口规范 check(role,name,pass,cip,secure)，根据访问dispatcher的角色(client/console/oracle)，用户名密码，客户端IP，是否通过加密通道链接5个参数才确定是否允许握手通过，可以支持各种灵活的策略，系统默认采用的内置策略是位于同一局域网下可以访问dispatcher。
 * 确定启动新项目 noradle-auth，来支持标准化的基于静态配置文件的认证和配置获取功能
 * 对 noradle-dispatcher 项目进行重构，将逻辑清晰的分布到三个字文件中，分别负责配置获取和全局设置、服务器启动和握手处理、具体的frame交换和服务。
-
 
