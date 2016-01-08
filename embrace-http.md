@@ -48,6 +48,9 @@ https 支持
 http 状态码的使用
 ------------------
 
+* 426 : 'Upgrade Required',           // RFC 2817
+* 503 : 'Service Unavailable',
+
 更符合 node.js http 模块的风格
 -----------------------------
 
