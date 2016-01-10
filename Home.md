@@ -3,10 +3,28 @@ Welcome to the noradle-dispatcher wiki!
 大纲
 ==========
 
+```text
+          (multiplexed)               (utl_tcp)
+. clients  ===========>  dispatcher  <----------  oracle processes
+ (node.js)                (node.js)                  (oracle)
+                             ^
+.                      monitor/console
+```
+
 核心功能
 --------
 
-* 
+* 提供客户端连接 oracle db 的通道，以反向接受 oracle server process 反向连接注册为基础
+* 为客户端提供虚拟的指定并发数的到 oracle 的连接（多路复用，并增强管理信息交换）
+
+限制性设计原则
+-------------
+
+* 因为处于网络中心位置，其性能、稳定性要求非常高
+* 由于保持转发状态(一个请求的中间状态)，并且为简化设计，不支持集群，必须单进程来提供海量frame转发
+* 功能单一：就是提供一个客户端到oracle的网络通道，额外的集中提供监控数据源(比从其他类型节点提供要方便、集中)
+* 只有握手过程使用 http 协议，建立通道后，直接使用简单高效的内部 frame 协议通信
+* 除了管理包，不解析，不生成应用 frame 的内容体，只看标准的固定长度的 frame 头，用于 frame 在 client/oracle 间的转发
 
 增强
 --------
@@ -18,6 +36,12 @@ Welcome to the noradle-dispatcher wiki!
 * 健壮性
   - 支持端到端 ping/pong 包，用于保持中间带状态网元(如防火墙NAT转换状态)、心跳检测
   - 支持端到端的 graceful quit 信号处理，确保在途请求处理完毕才最终退出
+* 配置增强
+  - client/oracle/console 向 noradle-dispatcher 的认证提供标准接口，供定制实现认证和授权策略
+  - 提供标准化的配置格式，实现上述认证和授权，方便使用
+* 监控增强
+  - 可以将完整的时间声名周期通过日志输出
+  - 可以将上述日志输出改为向 console 实时输出，并由 console UI 实时监控
 
 和 oracle 网络架构比较
 =====================
