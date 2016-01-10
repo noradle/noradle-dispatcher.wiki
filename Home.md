@@ -42,6 +42,9 @@ Welcome to the noradle-dispatcher wiki!
 * 监控增强
   - 可以将完整的时间声名周期通过日志输出
   - 可以将上述日志输出改为向 console 实时输出，并由 console UI 实时监控
+* in-process client
+  - noradle client 进程直接 require noradle-dispatcher
+  - 节省一层网络中转，client 独占一组oracle服务进程
 
 和 oracle 网络架构比较
 =====================
