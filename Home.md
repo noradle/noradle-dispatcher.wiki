@@ -59,7 +59,7 @@ noradle 启动 db server processes 后，各个进程也是向 noradle-dispatche
 
 区别在于，oracle 是数据库实例向 listener 注册，而 noradle 是每个对应组的服务进程向 noradle-dispatcher 注册。
 
-1 serve 1, 1 vs n
+1 serve 1, 1 serve n
 -----------------------
 * oracle dispatcher 只服务于一个 db instance，并且属于该 db instance
 * noradle dispatcher 可以服务于多个 db instance，可以是一个 db 的(RAC/DG)，也可以是不同的
