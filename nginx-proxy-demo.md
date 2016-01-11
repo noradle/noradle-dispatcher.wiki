@@ -14,3 +14,8 @@ http {
         }
     }
 ```
+
+see <http://nginx.org/en/docs/http/websocket.html>
+
+"proxy_pass" set to the http listening address of noradle-dispatcher with protocol prefix,  
+format like "protocol://ip:port"
