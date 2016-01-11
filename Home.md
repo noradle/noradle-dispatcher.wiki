@@ -45,6 +45,9 @@ Welcome to the noradle-dispatcher wiki!
 * in-process client
   - noradle client 进程直接 require noradle-dispatcher
   - 节省一层网络中转，client 独占一组oracle服务进程
+* 直接接入 http 网关
+  - http://blog.csdn.net/qiaofeiw/article/details/9207359
+  - 通过 FCGI/SCGI/WCGI 访问 dispatcher 进而访问 oracle，不需要在 dispatcher 外部署处理节点
 
 和 oracle 网络架构比较
 =====================
