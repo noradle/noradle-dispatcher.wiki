@@ -19,3 +19,5 @@ see <http://nginx.org/en/docs/http/websocket.html>
 
 "proxy_pass" set to the http listening address of noradle-dispatcher with protocol prefix,  
 format like "protocol://ip:port"
+
+WARN: proxy_read_timeout default to 60s, so noradle-dispatcher must be configured to send keep-alive ping frame less than it.
