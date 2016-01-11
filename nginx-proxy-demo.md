@@ -1,0 +1,16 @@
+```text
+http {
+    server {
+        listen       80;
+        server_name  localhost;
+    }
+    server {
+        server_name dispatcher.noradle.org;
+        location / {
+            proxy_pass   http://127.0.0.1:9009;
+            proxy_http_version 1.1;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection "upgrade";
+        }
+    }
+```
