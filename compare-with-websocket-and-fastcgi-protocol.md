@@ -7,3 +7,8 @@ noradle-dispatcher 的协议受到了 websocket/fastcgi 两个协议的启发。
 * 管理类别的frame：往往一个frame单独就是一个完整的请求或者响应，不用流
 * 管理frame有 ping/pong frame 机制，实现端到端 keep-alive 和心跳检测
 * 管理frame有 quit frame 机制，实现端到端的安全退出
+
+但是 noradle-dispatcher 没有使用一些 websocket/fastcgi 的特性和机制，目的是为了简化设计，降低处理负载(而不是轻微的降低网络负载)。
+
+* 长度指示变长机制
+* frame 分片和组装
