@@ -1,5 +1,10 @@
 noradle-dispatcher 的协议受到了 [WebSocket][]/[FastCGI][] 两个协议的启发。
 
+### differences between WebSocket and FastCGI
+
+* WebSocket protocol is for (massive) browser to server end-to-end communication
+* FastCGI is used for (http)server to (application)server end-to-end communication
+
 ### 共通点
 
 * client/server 点对点通信采用单TCP/stream链路，不会为各个请求单独创建连接
