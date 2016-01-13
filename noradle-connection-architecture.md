@@ -10,12 +10,15 @@ it's for those considerations:
 * each submodule represent a special aspect of noradle, doc/wiki will distributed among them, no longer a mess all in the main project
 
 ```text
- {{browser}}  -----------(http)-------------->  {{1.noradle-http}} ---        / {{noradle-console}}
-http client                                   /                      \     /
-     \--------(http)-> {{proxy(nginx)}} -----/              {{noradle-dispatcher}} <------ {{oracle}}  
+ {{browser}}  -----------(http)-------------->  {{1.noradle-http}} ---      / {{noradle-console}}
+http client                                   /                       \    /
+     \--------(http)-> {{proxy(nginx)}} -----/              {{{noradle-dispatcher}}} <------ {{oracle}}  
                               \----(SCGI)---->  {{2.noradle-scgi}} ----/ /
-                               \---(FCGI)---->  {{3.noradle-fcgi}} -----/    (note: 123 require {{noradle-nodejs-client}} )
+                               \---(FCGI)---->  {{3.noradle-fcgi}} -----/    
+                                     (note: 123 require {{noradle-nodejs-client}} )
 ```
+
+so you can see, noradle-dispatcher is the center node in noradle connection architecture.
 
 the submodule list, all under [github noradle](/noradle)
 * [noradle-protocol](/noradle/noradle-protocol)
