@@ -35,7 +35,7 @@ Welcome to the noradle-dispatcher wiki!
   - 可以通过 node.js/nginx 等常用代理来反向代理内部的 noradle-dispatcher
 * 监听连接方式增强
   - 完全按照 node.js net.Server.listen 和 net.Client.connect 的参数实现监听和连接
-  - 支持 unix domain socket pipe，而不仅仅是 TCP/IP
+  - 支持 unix domain socket pipe，而不仅仅是 TCP/IP(可能采用 node.js http module 无法连接)
 * 健壮性
   - 支持端到端 ping/pong 包，用于保持中间带状态网元(如防火墙NAT转换状态)、心跳检测
   - 支持端到端的 graceful quit 信号处理，确保在途请求处理完毕才最终退出
