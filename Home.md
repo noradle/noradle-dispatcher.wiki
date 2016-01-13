@@ -17,6 +17,17 @@ Welcome to the noradle-dispatcher wiki!
 * 提供客户端连接 oracle db 的通道，以反向接受 oracle server process 反向连接注册为基础
 * 为客户端提供虚拟的指定并发数的到 oracle 的连接（多路复用，并增强管理信息交换）
 
+aspect and stages of noradle-dispatcher
+---------------------------------------
+* listen with http protocol, use http, https, unix domain socket or windows named pipe, can be proxied
+* authenticate client by passwd, client ip, if it's or if not it's from secure transport like https
+* ping/pong keep-alive connection according to peer's requirement or by itself's default setting
+* detect heartbeat and normal or abnormal quit, release resource or slot
+* accept request frames from client and response frame from oracle, and dispatch
+* count statistics
+* provide runtime state and event data to noradle-console by http pool or realtime server push
+
+
 限制性设计原则
 -------------
 
