@@ -16,5 +16,12 @@ http client                                   /                      \     /
                                \---(FCGI)---->  {{3.noradle-fcgi}} -----/    (note: 123 require {{noradle-nodejs-client}} )
 ```
 
-the submodule list
+the submodule list (all under [github noradle](/noradle)
 * [noradle-protocol](/noradle/noradle-protocol)
+* [noradle-dispatcher](/noradle/noradle-dispatcher)
+* [noradle-oracle-server](/noradle/noradle-oracle-server)
+* [noradle-nodejs-client](/noradle/noradle-nodejs-client)
+* [noradle-http](/noradle/noradle-http)
+* [noradle-scgi](/noradle/noradle-scgi)
+* [noradle-fcgi](/noradle/noradle-fcgi)
+* [noradle-resultsets](/noradle/resultsets)
