@@ -1,3 +1,6 @@
+about submodules
+=================
+
 noradle is split into several sub projects under <https://github.com/noradle>,
 it's for those considerations:
 * deploy only the sub-module you require, for example, in one server, you deploy noradle-dispatcher only
@@ -13,3 +16,5 @@ http client                                   /                      \     /
                                \---(FCGI)---->  {{3.noradle-fcgi}} -----/    (note: 123 require {{noradle-nodejs-client}} )
 ```
 
+the submodule list
+* [noradle-protocol](/noradle/noradle-protocol)
