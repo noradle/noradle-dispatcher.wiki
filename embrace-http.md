@@ -38,6 +38,32 @@ https 支持
   - http/websocket 化协议改造，将大大提升 noradle 的通达性，穿透各种防火墙的阻断，增加其应用场景
   - 去除系统部署时对网管人员的依赖
 
+### nginx proxy to noradle-dispatcher demo
+
+```text
+http {
+    server {
+        listen       80;
+        server_name  localhost;
+    }
+    server {
+        server_name dispatcher.noradle.org;
+        location / {
+            proxy_pass   http://127.0.0.1:9009;
+            proxy_http_version 1.1;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection "upgrade";
+        }
+    }
+```
+
+see <http://nginx.org/en/docs/http/websocket.html>
+
+"proxy_pass" set to the http listening address of noradle-dispatcher with protocol prefix,  
+format like "protocol://ip:port"
+
+WARN: proxy_read_timeout default to 60s, so noradle-dispatcher must be configured to send keep-alive ping frame less than it.
+
 参考 websocket 协议
 ---------------------
 
