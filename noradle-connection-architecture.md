@@ -1,9 +1,15 @@
-
+noradle is split into several sub projects under <https://github.com/noradle>,
+it's for those considerations:
+* deploy only the sub-module you require, for example, in one server, you deploy noradle-dispatcher only
+* each submodule is focused on one goal, easy to manage
+* each submodule will evolve itself, allow contributors to improve just the submodule they are interest in
+* each submodule represent a special aspect of noradle, doc/wiki will distributed among them, no longer a mess all in the main project
 
 ```text
- {{browser}}  -----------(http)-------------->  {{noradle-http}} ---
-http client                                   /                      \
+ {{browser}}  -----------(http)-------------->  {{1.noradle-http}} ---        / {{noradle-console}}
+http client                                   /                      \     /
      \--------(http)-> {{proxy(nginx)}} -----/              {{noradle-dispatcher}} <------ {{oracle}}  
-                              \----(SCGI)---->  {{noradle-scgi}} ----/ /
-                               \---(FCGI)---->  {{noradle-fcgi}} -----/
+                              \----(SCGI)---->  {{2.noradle-scgi}} ----/ /
+                               \---(FCGI)---->  {{3.noradle-fcgi}} -----/    (note: 123 require {{noradle-nodejs-client}} )
 ```
+
