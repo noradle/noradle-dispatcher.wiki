@@ -63,9 +63,9 @@ advantages of direct dispatch
   - the architecture is just clear and simple
 
 ``` text
-                                  (pluggable databases)     
-  clients   |  nginx server  |  oracle cloud database servers
-------------|----------------|--------------------------------
-(internet)  |   (DMZ area)   |          (intranet)
-           HTTP           SCGI/FCGI  
+              (with dispatcher)      (pluggable databases)     
+  clients   |   nginx server   |  oracle cloud database servers
+------------|------------------|--------------------------------
+(internet)  |    (DMZ area)    |          (intranet)
+           HTTP             SCGI/FCGI  
 ```
