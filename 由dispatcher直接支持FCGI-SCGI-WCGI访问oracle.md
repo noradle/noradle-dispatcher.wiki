@@ -48,3 +48,24 @@ nginx ===============> noradle-dispatcher <=========== oracle server processes
   (multiple connections kept)   ^
                     (just as a multi-path tunnel)
 ```
+
+advantages of direct dispatch
+------------------------------
+* node.js do dispatch only, do no parse tunneled data
+  - lowest overhead
+  - one process is ok, no need for cluster, just simple
+  - any version of node.js is ok, if only support stream that can pause/resume, do flow control
+* a big nginx server and a group of oracle 12c cloud databases
+  - all internet request go to nginx server and dispatch to oracle databases
+  - one server deploy nginx in DMZ
+  - all other servers deploy oracle12c
+  - create pluggable databases on these oracle cloud database
+  - the architecture is just clear and simple
+
+``` text
+                                  (pluggable databases)     
+  clients   |  nginx server  |  oracle cloud database servers
+------------|----------------|--------------------------------
+(internet)  |   (DMZ area)   |          (intranet)
+
+```
