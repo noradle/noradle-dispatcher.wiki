@@ -67,5 +67,5 @@ advantages of direct dispatch
   clients   |  nginx server  |  oracle cloud database servers
 ------------|----------------|--------------------------------
 (internet)  |   (DMZ area)   |          (intranet)
-
+           HTTP           SCGI/FCGI  
 ```
