@@ -1,7 +1,9 @@
 Welcome to the noradle-dispatcher wiki!
 
-大纲
-==========
+大纲 OVERVIEW
+=============
+
+connection topological graph
 
 ```text
           (multiplexed)               (utl_tcp)
@@ -11,11 +13,27 @@ Welcome to the noradle-dispatcher wiki!
 .                      monitor/console
 ```
 
-核心功能
---------
+核心功能 core function
+----------------------
 
 * 提供客户端连接 oracle db 的通道，以反向接受 oracle server process 反向连接注册为基础
 * 为客户端提供虚拟的指定并发数的到 oracle 的连接（多路复用，并增强管理信息交换）
+
+品质 quality
+-------------
+* good connectivity
+  - http request for authentication, authorization, property exchange, all open standard
+  - then http upgrade to private protocol for frame dispatch, targeting lowest runtime and code overhead
+  - support reversed proxy, tunnel over firewall, pass through against network block
+  - secure by SSL
+  - unix domain socket or windows named pipe for lowest overhead, best performance and reliability
+  - ping/pong heart beat to keep-alive against lose of NAT states, detect peer failure early and automatic trying re-connect
+  - graceful shutdown to allow any pending request to finish before really shutdown
+* good configuration
+  - default auth-checker, default auth-checer by static json config, customized auth-checker following specification
+  - command line options to listen http,https,path, meet different connection properties like performance, security
+  - concurrent control is centralized in database, because it's a strategy to distribute resources as a number of oracle server processes
+
 
 aspect and stages of noradle-dispatcher
 ---------------------------------------
@@ -85,6 +103,13 @@ server process share 不同
 * oracle 下，一个 dispatcher 接受的请求可以被所有的 share server process 处理
 * noradle 下，一个 noradle-dispatcher 独占一组 noradle server process，之间不共享，用于不同应用不同业务负载的隔离切分
 
+pre-spawned vs on demand
+--------------------------
+* oracle listener accept registration of backend oracle databases, but not the real connections
+* oracle listener will spawn a server process to new client connection, and handle off the socket fd to the server process
+* noradle-dispatcher just accept real backend oracle server process connections to it
+* the pre-spawned model for noradle eliminate the overhead of startup/shutdown process
+
 
 Roadmap 路线图
 =========
@@ -109,3 +134,7 @@ Roadmap 路线图
 * support multiple db instances
   - all oracle connection from one db instance one cfg_id will incorporate into one pool
   - statistics should bring into pool, not global data
+* dispatcher websocket/fastcgi protocol frames to oracle
+  - browser websocket request frames dispatch to a free oracle server process in the right oracle instance
+  - web server(nginx...) fastcgi frames dispatch to a free oracle server process in the right oracle instance
+  - oracle can read the format of stream of websocket/fastcgi frames for a request/response 
