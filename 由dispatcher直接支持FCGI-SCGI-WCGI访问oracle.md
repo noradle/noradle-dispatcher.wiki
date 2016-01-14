@@ -35,3 +35,16 @@ nginx  ----------> noradle-dispatcher  -----------> oracle
 ### goodness
 * nginx pipe to noradle-dispatcher then dispatch to oracle, noradle-dispatcher doesn't parse request/response content, just dispatch, lowest overhead, best performance
 * only one noradle-dispatcher can hold all oracle reverse connections and dispatch all nginx SCGI request, configuration is minimal, just listen port/path to oracle db/dbu mapping is ok
+
+
+FCGI
+--------
+
+### connection graph
+```text
+              (dispatch on connect and kept mapping)  (parse fcgi protocol stream data) 
+         (FastCGI)              v                                v
+nginx ===============> noradle-dispatcher <=========== oracle server processes
+  (multiple connections kept)   ^
+                    (just as a multi-path tunnel)
+```
