@@ -77,7 +77,17 @@ key tech
 * https 能支持 https.on.connect，并且 proxy 能代理
 * 考虑 client - dispatcher 采用 web socket 协议，这样，browser side js 可以直接和 dispatcher 通信
 
+
+todo
+-----------
+
+* 验证合法的 oracle instance 接入从命令行改为通过权限配置函数
+  - authAttr.role=oracle, authAttr.header 包含所有连入的 oracle 信息
+  - 通过这个来允许或者拒绝
+
 参考：
 * socket.io
 * http-proxy
+
+
 
