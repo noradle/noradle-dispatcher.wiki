@@ -51,6 +51,17 @@ nginx ===============> noradle-dispatcher <=========== oracle server processes
                     (just as a multi-path tunnel)
 ```
 
+### process cycle
+
+* 启动 noradle-dispatcher for fastGI
+* 接受到 web server 管理查询包，回复单连接，多路复用，并发数按照端口映射到的cid从oracle取来填写
+* 接受到 FCGI_BEGIN_REQUEST 后，查找是否有free oSlot，有就绑定，没有就 buffer，记录 FCGI[port][request_id] 绑定信息
+  - oSlotID bound
+  - buffered array
+* 如果可以有oSlot发送，先发送一个 noradle input stream 头，其中包含了基本信息，就是协议为fcgi，通道附加信息等等
+* 后续还有该 request_id 的数据包，直接转发到绑定的 oSlot 或者继续 buffer
+* oracle 侧看到是 fcgi 信息，则按照 raw fcgi 协议来处理
+
 advantages of direct dispatch
 ------------------------------
 * node.js do dispatch only, do no parse tunneled data
