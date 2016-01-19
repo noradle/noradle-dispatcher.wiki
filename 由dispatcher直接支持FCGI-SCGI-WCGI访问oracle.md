@@ -2,7 +2,9 @@
 -------
 * [CGI,FCGI,SCGI,WCGI比较](http://blog.csdn.net/qiaofeiw/article/details/9207359)
 * http://python.ca/scgi/protocol.txt
+* http://www.fastcgi.com/drupal/
 * http://nginx.org/en/docs/http/ngx_http_scgi_module.html
+* http://nginx.org/en/docs/http/ngx_http_fastcgi_module.html
 
 SCGI 思路
 ---------
