@@ -62,6 +62,14 @@ nginx ===============> noradle-dispatcher <=========== oracle server processes
 * 后续还有该 request_id 的数据包，直接转发到绑定的 oSlot 或者继续 buffer
 * oracle 侧看到是 fcgi 信息，则按照 raw fcgi 协议来处理
 
+SCGI vs FCGI
+--------------
+
+Aspect|SCGI|FCGI
+------|----|----
+request parsing | un-touched | partial parse header(8 bytes)
+response | wrap in noradle frame, discard head, pipe body | wrap in FCGI frame, pipe all
+
 advantages of direct dispatch
 ------------------------------
 * node.js do dispatch only, do no parse tunneled data
