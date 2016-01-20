@@ -68,6 +68,14 @@ advantages of direct dispatch
   - lowest overhead
   - one process is ok, no need for cluster, just simple
   - any version of node.js is ok, if only support stream that can pause/resume, do flow control
+* oracle parse protocol content, leveraging multi-processes and RAC/DG scalibility
+  - SCGI: parse header length, body length
+  - FCGI: parse record header, got request_id, bind/dispatch to oSlot
+* response from oracle
+  - is just untouched
+  - but how dispatcher determine the end of response?, must wrap in noradle frame
+  - SCGI: just discard head and return body, head name-value pairs add extra CRLF
+  - FCGI: use its name-value format, wrap in its frame
 * a big nginx server and a group of oracle 12c cloud databases
   - all internet request go to nginx server and dispatch to oracle databases
   - one server deploy nginx in DMZ
