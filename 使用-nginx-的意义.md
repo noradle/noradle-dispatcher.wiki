@@ -1,6 +1,10 @@
 那么 noradle 拥抱 nginx 的意义何在呢？
 -------------------------------------
 
+首先看下三大 web 服务器(不包含基于node.js的）的比较 <http://www.blogjava.net/daniel-tu/archive/2008/12/29/248883.html>
+
+<https://www.nginx.com/blog/building-great-app-just-beginning-deliver-scale/>
+
 * nginx 比基于 node.js 的 http 服务效率更高
   - reverse proxy 可以支持灵活的 cache 配置
   - gzip
@@ -25,3 +29,5 @@ nginx plus 收费的影响
 * advanced cache control
   - noradle-http 自带
   - noradle-oracle-server 自带，在 db 内保存 cache
+* 动态调整负载均衡
+  - noradle-dispatcher 架构本来就可以更佳动态的按照 client 分配并发数资源
