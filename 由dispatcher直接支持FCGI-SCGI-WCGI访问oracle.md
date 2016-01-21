@@ -27,6 +27,10 @@ nginx  ----------> noradle-dispatcher  -----------> oracle
   - 指定连接到那个 dbu，
   - 指定连接 noradle-dispatcher 的那个监听口 (代表了 oracle 实例和 dbu 的组合)
 * noradle-dispatcher
+  - 找空闲的oracle连接，找到就绑定该连接，否则就进队列等有空间连接再处理
+  - pipe to oracle，不包括 socket end
+  - 接受 oracle 回复的 frame，去掉 frame head，直接转发 frame body
+  - 接收到 end frame 后，向 SCGI socket 发送 end，并释放该 oracle 连接
 * oracle 可以直接读 SCGI 内容
   - noradle-dispatcher 对原始包前增加 noradle 协议内容，主要是 protocol=SCGI，而不是 HTTP/DATA/NDBC
   - 发送给 oracle 的 request header 需要解析，名称从大写改成小写，换行分隔符从“\0”改成“\r\n”
@@ -73,9 +77,9 @@ response | wrap in noradle frame, discard head, pipe body | wrap in FCGI frame, 
 advantages of direct dispatch
 ------------------------------
 * node.js do dispatch only, do no parse tunneled data
-  - lowest overhead
-  - one process is ok, no need for cluster, just simple
-  - any version of node.js is ok, if only support stream that can pause/resume, do flow control
+  - no cluster need: lowest overhead one process is ok, no need for cluster, just simple
+  - no version lock: any version of node.js is ok, if only support stream that can pause/resume, do flow control
+  - no copyright problem: no 3rd-party node.js module need, just relay protocols data to oracle where data is parsed
 * oracle parse protocol content, leveraging multi-processes and RAC/DG scalibility
   - SCGI: parse header length, body length
   - FCGI: parse record header, got request_id, bind/dispatch to oSlot
