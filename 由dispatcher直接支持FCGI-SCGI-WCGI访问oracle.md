@@ -80,6 +80,9 @@ advantages of direct dispatch
   - no cluster need: lowest overhead one process is ok, no need for cluster, just simple
   - no version lock: any version of node.js is ok, if only support stream that can pause/resume, do flow control
   - no copyright problem: no 3rd-party node.js module need, just relay protocols data to oracle where data is parsed
+* file in db
+  - upload file go into database, pl/sql handle them directly, integrate seamlessly
+  - cached data(including partial) save in database, cache policy integrate seamlessly
 * oracle parse protocol content, leveraging multi-processes and RAC/DG scalibility
   - SCGI: parse header length, body length
   - FCGI: parse record header, got request_id, bind/dispatch to oSlot
