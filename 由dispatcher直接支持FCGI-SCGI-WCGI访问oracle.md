@@ -105,3 +105,14 @@ advantages of direct dispatch
 (internet)  |    (DMZ area)    |          (intranet)
            HTTP             SCGI/FCGI  
 ```
+
+接入多样性的意义
+---------------
+
+接入类型 | 接入拓扑 | 意义
+--------|---------|------
+noradle-http | 通过 dispatcher | 和其他 node.js 处理器 meshup 处理，灵活不受限制的策略和定制可能，支持最多的http特性
+raw HTTP | dispatcher 直接提供 | 部署方案最为简单，除了 dispatcher，什么都不需要
+raw HTTP | nginx -> dispatcher | 通过 nginx 导流，性能更好
+raw SCGI | nginx -> dispatcher | 基于 CGI 的输入环境，参考用
+raw FCGI | nginx -> dispatcher | 实现 nginx 到 dispatcher 的多路复用，性能最佳
