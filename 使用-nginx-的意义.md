@@ -31,3 +31,8 @@ nginx plus 收费的影响
   - noradle-oracle-server 自带，在 db 内保存 cache
 * 动态调整负载均衡
   - noradle-dispatcher 架构本来就可以更佳动态的按照 client 分配并发数资源
+
+那么 Apache 呢？
+---------------
+* apache 从 2.2 开始才支持 event MPM，可以只用一个线程 hold 所有的 idle keep-alived connection，减少线程需求量，但是不保证线程安全，不保证稳定
+* apache 从 2.4 开始才支持 mod-fastcgi
