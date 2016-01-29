@@ -24,6 +24,8 @@ noradle-dispatcher 的协议受到了 [WebSocket][]/[FastCGI][] 两个协议的�
 * 长度指示变长机制
   - websocket: payload length 不定长，noradle 是定长4个字节，对于单个 frame 2G/4G 足够用了。
   - fast-cgi : one byte or four bytes, see if the first byte is greater than 127
+* padding
+  - fast-cgi : 每个 record 内容体都要 padding 到整数个 8 字节
 * frame 分片和组装
   - websocket: 大的 frame 分片，防止传输被一个请求独占，不过 noradle 已经将上传文件留下不发往db，因此意义不是很大
 
