@@ -3,7 +3,8 @@ Welcome to the noradle-dispatcher wiki!
 大纲 OVERVIEW
 =============
 
-connection topological graph
+connection topological graph  
+链接拓扑图
 
 ```text
           (multiplexed)               (utl_tcp)
@@ -19,8 +20,8 @@ connection topological graph
 * 提供客户端连接 oracle db 的通道，以反向接受 oracle server process 反向连接注册为基础
 * 为客户端提供虚拟的指定并发数的到 oracle 的连接（多路复用，并增强管理信息交换）
 
-品质 quality
--------------
+quality(English)
+----------------
 * good connectivity
   - http request for authentication, authorization, property exchange, all open standard
   - then http upgrade to private protocol for frame dispatch, targeting lowest runtime and code overhead
@@ -33,6 +34,21 @@ connection topological graph
   - default auth-checker, default auth-checer by static json config, customized auth-checker following specification
   - command line options to listen http,https,path, meet different connection properties like performance, security
   - concurrent control is centralized in database, because it's a strategy to distribute resources as a number of oracle server processes
+
+品质(中文)
+-----------
+* 高品质的链接管理
+  - 通过开放的HTTP协议，对各类型参与方(oracle,client,console)进行身份认证、鉴权、握手参数交换
+  - 通过握手过程后，http协议升级到noradle私有数据帧交换协议(通过dispatcher做交换转发)，最小的代码开发开销和运行时开销
+  - 可以通过反向代理接入，可以通过http代理接入从而穿透防火墙，可以突破各种内网访问屏障
+  - 客户端和管理控制台可以通过SSL/HTTPS加密接入到dispatcher
+  - 可以通过 unix domain socket 而不是TCP方式接入，获得更加的性能和可靠性
+  - 内置心跳包机制，可以在NAT中保持状态，并且课程更及时的发现对端通信失败的异常，链接异常可以自动重连
+  - 所有链接参与方都支持安全退出，所有在途处理中的请求不会受到参与方准备退出的影响，在途处理完毕，相关节点和进程才会最终退出
+* 完善的配置
+  - 参与方验证支持系统自带的本地连接允许通过策略，指定静态json格式的配置，完全定制的认证模块嵌入
+  - dispatcher的命令行参数可以配置各种监听，包括http,https,unix domain socket path，来满足不同部署需求，包括最快速简单的配置，高安全性配置，高性能高稳定性配置等等
+  - 客户端访问的并发度配置完全有数据库内配置表配置, 每个并发对应一个oracle后台服务进程资源。
 
 
 aspect and stages of noradle-dispatcher
