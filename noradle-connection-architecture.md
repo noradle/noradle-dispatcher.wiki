@@ -6,7 +6,7 @@ note: from v0.14.0, noradle is split into several sub projects under <https://gi
 it's for those considerations:
 * deploy only the sub-module you require, for example, in one server, you deploy noradle-dispatcher only
 * each submodule is focused on one goal, easy to manage
-* each submodule will evolve itself, allow contributors to improve just the submodule they are interest in
+* each submodule will evolve itself, allow contributors to improve just the submodule they are interested in
 * each submodule represent a special aspect of noradle, doc/wiki will distributed among them, no longer a mess all in the main project
 
 ```text
@@ -30,3 +30,8 @@ the submodule list, all under [github noradle](/noradle)
 * [noradle-fcgi](/noradle/noradle-fcgi) (planing)
 * [noradle-resultsets](/noradle/resultsets)
 * [noradle-console](/noradle/noradle-console) (now obsolete when >=v0.14, will redesign )
+
+note:  
+noradle-scgi(2)/noradle-fcgi(3) is given up, 
+because they add additional layer in the path to oracle,
+as a result, all scgi/fcgi acceptance will be implemented in noradle-dispatcher.
