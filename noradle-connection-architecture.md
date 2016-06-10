@@ -32,6 +32,6 @@ the submodule list, all under [github noradle](/noradle)
 * [noradle-console](/noradle/noradle-console) (now obsolete when >=v0.14, will redesign )
 
 note:  
-noradle-scgi(2)/noradle-fcgi(3) is given up, 
+noradle-scgi(2)/noradle-fcgi(3) have been given up, 
 because they add additional layer in the path to oracle,
 as a result, all scgi/fcgi acceptance will be implemented in noradle-dispatcher.
