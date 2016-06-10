@@ -13,6 +13,12 @@
 todo
 -----------
 * 当 oracle 侧 client_control_t 中的并发配额变动时，如何能通知到 client?
+  1. 考虑当 client_control_t 并发配合变动时，向 dispatcher 发出和原响应格式一样的内容
+  2. 修改 client_control_t 的会话，根本就没有连接到 dispatcher，事件信息如何发送给 dispatcher?
+  3. 各种变化记录到事件 pipe 中
+  4. dispatcher 在进行 keepalive 的时候，检查事件 pipe，有则通知到各自的 client，但是反应不及时
+  5. 针对每个请求的等待，先检查事件 pipe 中是否有事件，有的话，先针对事件做处理并发送给相应的客户端
+  6. 每个事件内容对每个连接上来的 dispatcher 发送，dispatcher筛选后转发给各自连接上来的client
 
 reference
 ---------
