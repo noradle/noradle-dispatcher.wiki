@@ -36,3 +36,34 @@ nginx plus 收费的影响
 ---------------
 * apache 从 2.2 开始才支持 event MPM，可以只用一个线程 hold 所有的 idle keep-alived connection，减少线程需求量，但是不保证线程安全，不保证稳定
 * apache 从 2.4 开始才支持 mod-fastcgi
+
+nginx 接入和 nodejs 接入相比欠缺的
+===============================
+
+nodejs 接入可以通过 AOP stack 提供很多
+不易在 nginx 实现（缺少像nodejs express/koa 那样的 AOP 栈），
+也不易在 oracle 实现的的功能（只专注于数据处理）
+
+* 上传文件到 nodejs 所在文件系统，plsql 应用代码可以控制保存的位置，名称
+* plsql 代码可以精密控制响应是否走 gzip 压缩，而 nginx 只能按照固定的规则
+* plsql 可以指示 nodejs 做原始结果集的 JSON 转换，这项工作既不方便在数据库内完成，nginx 也不支持(fastcgi不支持filter模式)
+* 进一步，nginx 无法支持数据待定模板，这种高级工作必须在可编程的服务上完成
+* nodejs 提供服务端会话数据库保持机制
+
+不过，上述问题 nginx 直接接入 noradle-dispatcher 也能克服或者绕路过去
+
+* noradle 直接支持 fastcgi 上传文件到数据库
+  - 普通 post 内容
+  - html表单文件上传，可能同时上传多个文件，采用 multipart 格式分隔
+* 响应的压缩可能也不是非常需要可编码决定的灵活度要求
+* noradle 输出的原始响应不转换 JSON 也不错
+  - 更低的网络流量
+  - 更少的服务端数据流处理量
+  - 完全可以在客户端做转换，而且对于javascript环境，不经 JSON，直接形成内存 javascript 数据
+* 服务端模板都可以用客户端模板代替
+  - 有利于将服务端负载转移出来，降低中心压力，特别是对海量客户并发的情况
+  - 模板是静态化的，通过CDN提供，可以被缓存，不像融合在最终结果中每次都被重复发送
+* 服务端会话其实不太需要
+  - 通常会话中记录的信息完全可以通过cookie实现
+  - 需要防伪的cookie可以通过服务端签名保证非伪造
+  - 无服务端会话才能支持集群服务
